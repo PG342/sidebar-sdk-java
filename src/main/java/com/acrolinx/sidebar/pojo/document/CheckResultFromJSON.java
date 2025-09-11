@@ -15,7 +15,8 @@ public class CheckResultFromJSON {
   private CheckInformationKeyValuePairFromJSON[] embedCheckInformation;
   private String inputFormat;
 
-  CheckResultFromJSON() {}
+  CheckResultFromJSON() {
+  }
 
   public CheckResult getAsCheckResult() {
     if (this.sidebarError != null) {
@@ -30,11 +31,10 @@ public class CheckResultFromJSON {
     final Map<String, String> map = new LinkedHashMap<>();
 
     if (embedCheckInformation == null) {
-      return null;
+      return new LinkedHashMap<>();
     }
 
-    for (final CheckInformationKeyValuePairFromJSON checkInformationKeyValuePairFromJSON :
-        embedCheckInformation) {
+    for (final CheckInformationKeyValuePairFromJSON checkInformationKeyValuePairFromJSON : embedCheckInformation) {
       map.put(
           checkInformationKeyValuePairFromJSON.getKey(),
           checkInformationKeyValuePairFromJSON.getValue());
